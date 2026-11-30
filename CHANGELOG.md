@@ -2,6 +2,10 @@
 
 Format: [SemVer](https://semver.org/lang/ro/) MAJOR.MINOR.PATCH.
 
+## 2.4.4 — 2026-11-30
+
+fff-kit 1.8.2 + fff-texturi 1.2.0: bara de distribuire strânsă implicit pe orice ecran; «Buy Me a Coffee» apare după câteva minute de utilizare activă, fără să acopere alte elemente; contrast garantat (WCAG) pentru textul de pe texturile fractale.
+
 ## 2.4.3 — 2026-11-19
 
 - Bara de acțiuni: pe ecrane de 360 px ultimul buton (Arhivă) ieșea din ecran, tăiat de «overflow-x: hidden» al paginii. Kit fff 1.8.1: ghidajul care mărește țintele tactile la 44 px nu mai mărește un rând de butoane dacă prin asta rândul ar ieși din ecran (constatat de bateria adversarială din 19 noiembrie 2026)
