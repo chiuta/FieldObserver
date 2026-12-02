@@ -147,7 +147,7 @@ fff-kit 1.1.2: PBKDF2 with 600,000 iterations, anti-clickjacking protection.
 
 ## Licence
 
-MIT — see the LICENSE file
+Apache-2.0 — see the LICENSE file
 
 ## Audit
 

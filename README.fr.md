@@ -149,7 +149,7 @@ fff-kit 1.1.2 : PBKDF2 600 000 itérations, protection anti-clickjacking.
 
 ## Licence
 
-MIT — voir le fichier LICENSE
+Apache-2.0 — voir le fichier LICENSE
 
 ## Audit
 
@@ -161,7 +161,7 @@ Alexio — Alexandru-Ionuț Chiuță. Contact : alexio@trom.tf
 
 ## Résumé
 
-Field Observer est un outil de terrain mobile en roumain, en un seul fichier : GPS en direct, boussole, mouvement, lumière ambiante, niveau sonore, caméra avec détection de QR/codes-barres, lampe torche et NFC, ainsi que des rapports de terrain enregistrés (base IndexedDB `ASFAN_FO`) avec notes, photo et audio, export JSON et partage. Aucune requête réseau (CSP connect-src 'self'). Licence MIT.
+Field Observer est un outil de terrain mobile en roumain, en un seul fichier : GPS en direct, boussole, mouvement, lumière ambiante, niveau sonore, caméra avec détection de QR/codes-barres, lampe torche et NFC, ainsi que des rapports de terrain enregistrés (base IndexedDB `ASFAN_FO`) avec notes, photo et audio, export JSON et partage. Aucune requête réseau (CSP connect-src 'self'). Licence Apache-2.0.
 
 Nouveau dans la 1.1.0 : enregistrement de traces GPS (au premier plan uniquement), export GPX 1.1 des rapports et des traces, archive groupée `.fff.json` (export/import), code QR par rapport (position geo: ou texte court), vue d'impression de l'archive et boîte de dialogue « Transparence ». L'interface reste uniquement en roumain. Le kit n'ajoute aucune requête réseau.
 
