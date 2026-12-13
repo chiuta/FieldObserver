@@ -161,6 +161,6 @@ Alexio — Alexandru-Ionuț Chiuță. Kontakt: alexio@trom.tf
 
 ## Zusammenfassung
 
-Field Observer ist ein rumänischsprachiges mobiles Feldwerkzeug in einer einzigen Datei: Live-GPS, Kompass, Bewegung, Umgebungslicht, Audiopegel, Kamera mit QR-/Barcode-Erkennung, Taschenlampe und NFC, dazu gespeicherte Feldberichte (IndexedDB-Datenbank `ASFAN_FO`) mit Notizen, Foto und Audio, JSON-Export und Teilen. Keine Netzwerkanfragen (CSP connect-src 'self'). MIT-Lizenz.
+Field Observer ist ein rumänischsprachiges mobiles Feldwerkzeug in einer einzigen Datei: Live-GPS, Kompass, Bewegung, Umgebungslicht, Audiopegel, Kamera mit QR-/Barcode-Erkennung, Taschenlampe und NFC, dazu gespeicherte Feldberichte (IndexedDB-Datenbank `ASFAN_FO`) mit Notizen, Foto und Audio, JSON-Export und Teilen. Keine Netzwerkanfragen (CSP connect-src 'self'). Apache-2.0-Lizenz.
 
 Neu in 1.1.0: GPS-Spuraufzeichnung (nur im Vordergrund), GPX-1.1-Export von Berichten und Spuren, `.fff.json`-Archivpaket (Export/Import), QR-Code pro Bericht (geo:-Position oder kurzer Text), Druckansicht des Archivs und der Dialog „Transparenz“. Die Oberfläche bleibt ausschließlich auf Rumänisch. Das Kit fügt keine Netzwerkanfragen hinzu.
