@@ -1,0 +1,32 @@
+// Field Observer 2.4.6 — arhivă mare: desenare pe pagini (100), „arată încă”, căutare cu mai multe cuvinte, stare anunțată (aria-live), tipărire completă.
+// Rulare: node tests/archive-paging.test.mjs   (Playwright din /opt/node-tools; rețea blocată)
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {createRequire} from 'node:module';
+const require = createRequire(process.env.PW_ROOT || import.meta.url);
+const {chromium} = require('playwright');
+const FILE = 'file://' + path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'index.html');
+let ok = 0, bad = 0;
+const t = (n, c, x) => { if (c) { ok++; console.log('  ok   ' + n); } else { bad++; console.log('  FAIL ' + n + (x !== undefined ? '  → ' + JSON.stringify(x) : '')); } };
+const b = await chromium.launch({executablePath: process.env.CHROMIUM_PATH || undefined, args: ['--no-sandbox']});
+const ctx = await b.newContext({viewport: {width: 420, height: 800}, locale: 'en-US'});
+const issues = []; await ctx.route(/^https?:/, (r) => { issues.push(r.request().url()); r.abort(); });
+const p = await ctx.newPage(); p.on('pageerror', (e) => issues.push('pageerror ' + e.message));
+await p.goto(FILE); await p.waitForFunction(() => typeof renderArch === 'function' && typeof S !== 'undefined', null, {timeout: 20000});
+await p.evaluate(() => { skipSplash(); ARCH.length = 0; for (let i = 0; i < 250; i++) ARCH.push({id: i + 1, ts: '2026-01-' + String(1 + i % 28).padStart(2, '0') + 'T10:00:00', notes: i % 50 === 0 ? 'owl nest ' + i : 'note ' + i, gps: {}, ori: {az: 0, bt: 0, gm: 0, abs: true}}); $id('ar').classList.add('on'); $id('ar-q').value = ''; renderArch(); });
+const n1 = await p.evaluate(() => ({recs: document.querySelectorAll('#ar-l .rec').length, more: !!document.querySelector('#ar-l [data-act=arMore]'), st: $id('ar-st').textContent}));
+t('first page = 100 reports + "show more"', n1.recs === 100 && n1.more, n1);
+t('status line says 100 of 250', n1.st === '100 of 250 reports', n1.st);
+await p.click('#ar-l [data-act=arMore]');
+t('show more adds 100', await p.evaluate(() => document.querySelectorAll('#ar-l .rec').length) === 200);
+await p.fill('#ar-q', 'nest owl'); await p.waitForTimeout(400);
+const n2 = await p.evaluate(() => ({recs: document.querySelectorAll('#ar-l .rec').length, st: $id('ar-st').textContent}));
+t('multi-word search (any order) finds 5', n2.recs === 5 && n2.st === '5 of 5 reports', n2);
+await p.fill('#ar-q', 'zzzz'); await p.waitForTimeout(400);
+t('no match announced', /No report matches/.test(await p.evaluate(() => $id('ar-st').textContent)));
+await p.fill('#ar-q', ''); await p.waitForTimeout(400);
+t('clearing search resets to first page', await p.evaluate(() => document.querySelectorAll('#ar-l .rec').length) === 100);
+const miss = await p.evaluate(() => { const L = ['ro','en','fr','it','es','pt','de','hu']; return L.filter(l => !DICT[l].arShown || !DICT[l].arMore || DICT[l].arShown.indexOf('{0}') < 0 || DICT[l].arShown.indexOf('{1}') < 0); });
+t('i18n parity: arShown/arMore in 8 languages', miss.length === 0, miss);
+t('no network, no page errors', issues.length === 0, issues);
+await b.close(); console.log(`\n${ok} ok, ${bad} failed`); process.exit(bad ? 1 : 0);

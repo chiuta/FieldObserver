@@ -2,6 +2,10 @@
 
 Format: [SemVer](https://semver.org/lang/ro/) MAJOR.MINOR.PATCH.
 
+## Nelansat (claude/improve-2026-12)
+
+- Arhivă: lista se desenează pe pagini de câte 100 de rapoarte, cu butonul „Arată încă” (arhive mari rămân fluide); căutarea acceptă mai multe cuvinte în orice ordine, cu amânare scurtă la arhive mari; numărul de rezultate este anunțat cititoarelor de ecran (regiune aria-live); tipărirea include toate rapoartele. Texte noi în toate cele 8 limbi. Test nou: `tests/archive-paging.test.mjs`.
+
 ## 2.4.4 — 2026-11-30
 
 fff-kit 1.8.2 + fff-texturi 1.2.0: bara de distribuire strânsă implicit pe orice ecran; «Buy Me a Coffee» apare după câteva minute de utilizare activă, fără să acopere alte elemente; contrast garantat (WCAG) pentru textul de pe texturile fractale.
