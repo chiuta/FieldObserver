@@ -24,8 +24,8 @@
     "fieldobserver.arhiva",
     "fieldobserver.lang.v1"
   ],
-  "sizeBytes": 834232,
-  "sha256": "45d1056ca5866f0ca23fcb090691e53840e97a332e04e6686bfaf1bcf6c4bfe7",
+  "sizeBytes": 865350,
+  "sha256": "7b0baee70a1fa6fc2316f7dd2f35aec185c98e9fc097541abd424a9cd3124dee",
   "csp": {
     "present": true,
     "directives": {
@@ -73,6 +73,7 @@
       "share",
       "ux",
       "label",
+      "quality",
       "bundle",
       "qr",
       "p2p",
@@ -82,7 +83,7 @@
     ]
   },
   "kit": {
-    "version": "1.8.2",
+    "version": "1.8.3",
     "modules": [
       "core",
       "store",
@@ -93,6 +94,7 @@
       "share",
       "ux",
       "label",
+      "quality",
       "bundle",
       "qr",
       "p2p",
@@ -101,5 +103,16 @@
       "bridge"
     ]
   },
-  "selfSerializing": false
+  "selfSerializing": false,
+  "quality": {
+    "scores": {
+      "perf": 69,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 100
+    },
+    "date": "2026-12-18",
+    "tool": "Lighthouse 12.8.2",
+    "note": "emulare mobil, rețea 4G încetinită, server local fără compresie"
+  }
 }
