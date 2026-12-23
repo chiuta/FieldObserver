@@ -24,8 +24,8 @@
     "fieldobserver.arhiva",
     "fieldobserver.lang.v1"
   ],
-  "sizeBytes": 870724,
-  "sha256": "160ff2d920118ce4a19de261aafe3b703e8c26fc7fc05b0ba9c78ad99e666d86",
+  "sizeBytes": 870717,
+  "sha256": "99a363dcd012849c46ffa30e805006b2ff1b2c7c695d73ccb0141bb3dcd1615a",
   "csp": {
     "present": true,
     "directives": {
