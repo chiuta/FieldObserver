@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "slug": "fieldobserver",
-  "name": "ASFAN · Field Observer v2.5.1",
-  "version": "2.5.1",
+  "name": "ASFAN · Field Observer v2.5.2",
+  "version": "2.5.2",
   "updated": "2026-12-27",
   "description": "Observator de teren pe telefon: GPS, busolă, mișcare, lumină, sunet, cameră, NFC și rapoarte salvate local, fără cont.",
   "egress": [],
@@ -24,8 +24,8 @@
     "fieldobserver.arhiva",
     "fieldobserver.lang.v1"
   ],
-  "sizeBytes": 877075,
-  "sha256": "4ec73a896a890de6944cd3cf9e22f23d34e7ae9a86131a546a18ba58d065b00c",
+  "sizeBytes": 882599,
+  "sha256": "9f972ed0b96e0eab841ce27f933798284459d7bf8a5ce575fa787eb4f140e688",
   "csp": {
     "present": true,
     "directives": {
@@ -83,7 +83,7 @@
     ]
   },
   "kit": {
-    "version": "1.8.4",
+    "version": "1.8.5",
     "modules": [
       "core",
       "store",
