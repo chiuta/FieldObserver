@@ -8292,7 +8292,7 @@ dialog.fff-p2p .fff-p2p-warn{background:#3b2f0e;color:#ffe9b0;border-color:#d9a4
 /* Accesibilitate: inel de focus vizibil pentru navigare la tastatură. */
 :focus-visible{outline:2px solid #4a90d9;outline-offset:2px;border-radius:2px}
 </style>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:; script-src 'self' blob: 'sha256-Xfi2lWpNsue3ofcSa6nKIqNj6Ud5N0Nl6+HJdsYSgNY=' 'sha256-QrjB1MbPYLmnffTbp57xa6SwKTdVSUGUyaLDtOnyJ+k=' 'sha256-2NeMjs9JZpQV5vypSp7x+Th0eYm2iaYrdV3HlO8RCDE=' 'sha256-MTZjqdVUjV1hsF+JhmCtgeDHYfAsTrG21UtziozQcuk=' 'sha256-gNINOYkxOY2cZ18e0ZocbGlNFxKqubRy+FO661+BVjQ=' 'sha256-OJyfkp8abBygTNLrs82WjNxGfDWUdvbWiHAdjS6hy8Q=' 'sha256-YO40Pa9U54kBXfBS8s7ySLVhwIuT7JC9cMSApha5DIk=' 'sha256-jsxSJD/Vt+TzSWdGHn9e2nX0X0veLXRioFLyMyZRfkU=' 'sha256-99aNA4WUw0M1c6CdLg2GV4ewEAJ7kJpcxMMF57onghI=' 'sha256-sRr99NfjkNjTTa/QUQe0UDBY6iKY9V+EMQ4daQAAt8Y=' 'sha256-w3ry1H9FnnLDQj5VEv7NczOroAto1KNG4JOiBNcjmmk=' 'sha256-QVrqe6hbXAS4l3fb64OcJ5cIvh/Ft+4CGEWvdlp0fIw=' 'sha256-oYISwcu9ke0o6TuUMNjPJxQw8w6LC6/kQwqsZ5NKdh0='; connect-src 'self'; manifest-src 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:; script-src 'self' blob: 'sha256-Xfi2lWpNsue3ofcSa6nKIqNj6Ud5N0Nl6+HJdsYSgNY=' 'sha256-QrjB1MbPYLmnffTbp57xa6SwKTdVSUGUyaLDtOnyJ+k=' 'sha256-2NeMjs9JZpQV5vypSp7x+Th0eYm2iaYrdV3HlO8RCDE=' 'sha256-MTZjqdVUjV1hsF+JhmCtgeDHYfAsTrG21UtziozQcuk=' 'sha256-gNINOYkxOY2cZ18e0ZocbGlNFxKqubRy+FO661+BVjQ=' 'sha256-OJyfkp8abBygTNLrs82WjNxGfDWUdvbWiHAdjS6hy8Q=' 'sha256-YO40Pa9U54kBXfBS8s7ySLVhwIuT7JC9cMSApha5DIk=' 'sha256-gvpNk1smw/TBNEaGhBI5DGo6XZ4uO+RuucmM0NT+fJo=' 'sha256-99aNA4WUw0M1c6CdLg2GV4ewEAJ7kJpcxMMF57onghI=' 'sha256-sRr99NfjkNjTTa/QUQe0UDBY6iKY9V+EMQ4daQAAt8Y=' 'sha256-w3ry1H9FnnLDQj5VEv7NczOroAto1KNG4JOiBNcjmmk=' 'sha256-QVrqe6hbXAS4l3fb64OcJ5cIvh/Ft+4CGEWvdlp0fIw=' 'sha256-oYISwcu9ke0o6TuUMNjPJxQw8w6LC6/kQwqsZ5NKdh0='; connect-src 'self'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="application-version" content="2.5.1">
 <meta name="last-updated" content="2026-12-27">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
@@ -9385,10 +9385,13 @@ function initSpeech(){
   S.recog.continuous=true;
   S.recog.interimResults=true;
   S.recog.onresult=e=>{
-    let txt='';
-    for(let i=e.resultIndex;i<e.results.length;i++) txt+=e.results[i][0].transcript;
-    $id('nt').value=txt;
+    let fin='',tmp='';
+    for(let i=0;i<e.results.length;i++){ const r=e.results[i]; if(r.isFinal) fin+=r[0].transcript; else tmp+=r[0].transcript; }
+    $id('nt').value=[S.dicBase,fin.trim(),tmp.trim()].filter(Boolean).join(' ');
   };
+  // fiecare sesiune de recunoaștere pornește de la textul deja scris
+  S.recog.onstart=()=>{S.dicBase=$id('nt').value.trim();};
+  $id('nt').addEventListener('input',()=>{ if(S.dicOn){S.dicOn=false;S.recog.abort();$id('db').classList.remove('on');} });
   S.recog.onerror=ev=>{
     if(ev.error==='not-allowed'||ev.error==='service-not-allowed'||ev.error==='language-not-supported'){
       S.dicOn=false; $id('db').classList.remove('on');
